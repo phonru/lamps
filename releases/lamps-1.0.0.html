@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Uq8p/hIL8roPsHhhlTi3aP11LJNT0VM9SKtOLKJRJp8=' 'sha256-xXPf/n13ALAIwHVH8IV4AZUI9p4IZhZcd3ctu+uAfP0=' 'sha256-yFypPnS3kBJg/jMLD5gYi5MHeCu1Y4o+OFpceTOUWok=' 'sha256-Kec8P0LYWKKNuLkE2nbAx/AmiLj5eMRDk3eK293O5Yw=' 'sha256-m0P3DtjNq8NUa4h1jZVA9G1KLyqhFmN/ARK6YETabDU='; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>谁亮着 · 巡夜推理</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd288;--cream:#fbedd2;--cloud:#acb9cd;--line:#43516b;--ink:#151e32;--sky:#1c2941;--jade:#91dbbf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 36% -14%,#31435f 0,transparent 63%),#101828;color:var(--cream);font:15px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{width:min(94%,1510px);margin:auto;padding-bottom:22px}
+header,.wordmark,nav,.row,.heading,.scene-tools,#feedback,#actions,#claim,#stats,#photos,.photo,.mini{display:flex;align-items:center}
+header,.row,.heading,#stats{justify-content:space-between;gap:10px}
+header{height:90px}
+.wordmark{font-family:'STSong','SimSun',serif;letter-spacing:.13em;font-size:29px;font-weight:700;gap:11px}
+.wordmark span{font:13px 'Microsoft YaHei',sans-serif;color:#c4cfe0;padding-left:18px;border-left:1px solid #8797b45e}
+nav{gap:10px}
+button{font:inherit;font-size:14px;color:#e3e9f0;cursor:pointer;background:#263550;border:1px solid var(--line);border-radius:9px;min-height:37px;padding:6px 15px;transition:background .14s,border-color .14s}
+button:hover{background:#344768;border-color:#7181a0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:var(--gold);border-color:#ffdc9d;color:#3c2a1e;font-weight:650}
+.gold:hover{background:#ffe5b6;color:#332117}
+#total{font-weight:550;letter-spacing:.03em;font-size:16px;color:var(--gold);margin-left:13px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'STSong','SimSun',serif;font-weight:bold}
+h2{font-size:20px;letter-spacing:.04em}h3{font-size:17px;color:var(--gold)}
+p{font-size:14px;color:var(--cloud);line-height:1.8;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,28%);gap:25px;align-items:start}
+.scene{min-width:0;position:relative}
+.heading{position:absolute;top:23px;left:28px;right:28px;z-index:1;pointer-events:none;text-shadow:0 1px 7px #0b1835}
+.heading>div:first-child{display:flex;align-items:center;gap:15px}
+#chapter{color:#e7d1ac;letter-spacing:.08em;font-size:13px}
+h1{font-size:26px;letter-spacing:.1em}
+#meter{font-size:13px;line-height:23px;color:#d8dfeb;background:#101a31b8;padding:6px 13px;border-radius:9px}
+#meter b{color:#ffdea4;font-weight:600}
+#meter span{color:var(--gold)}
+#street{border:1px solid #65769378;border-radius:22px 22px 0 0;overflow:hidden;background:#15243e}
+#street svg{width:100%;display:block;font-family:'Microsoft YaHei',sans-serif}
+.window{cursor:pointer;outline:none;user-select:none}
+.window>*:not(.touch){pointer-events:none}
+.window .touch{pointer-events:all}
+#keypad{display:none}
+#reason:not(:empty){color:var(--jade);font-size:13px;margin-top:10px}
+.window:hover .touch,.window:focus-visible .touch{stroke:var(--cream);stroke-width:3}
+.scene-tools{padding:16px 21px;background:#1b2841;border:1px solid #3c4b68;border-top:none;border-radius:0 0 17px 17px;gap:12px}
+.scene-tools span{margin-right:auto;font-size:14px;color:#b9c8db}
+#save{padding-inline:21px}
+#feedback{gap:14px;flex-wrap:wrap;color:#f8dcae;min-height:60px;margin:9px 0 13px;padding:13px 17px;font-size:14px;border-radius:11px;background:#d5a85410;border:1px solid #f2bd6129}
+#feedback>div{flex:1;min-width:180px}
+#feedback button[data-example]{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}
+.album,aside{border:1px solid #3a4862;background:#1a253bd9;border-radius:17px;padding:23px 24px}
+.album{padding-top:19px}
+.album p,aside p{margin:5px 0 13px}
+#saved{color:#bbcadb;font-size:13px}
+#photos{gap:10px;flex-wrap:wrap}
+.empty{border:1px dashed #4c5971;border-radius:9px;padding:12px 15px;color:#a6b5ca;font-size:13px;width:100%;text-align:center}
+.photo{border:1px solid #4b5671;border-radius:10px;background:#152037;max-width:100%}
+.photo button{border:0;background:transparent;padding:9px}
+.photo button:hover{background:#2a3d57}
+.mini{gap:5px;flex-wrap:wrap}
+.mini>span{border-radius:4px;text-align:center;padding:2px 0;width:25px;line-height:1.25;display:grid;font-family:Georgia,serif;font-weight:650}
+.mini small{font:11px 'Microsoft YaHei',sans-serif}
+.on{background:#ffcf80;color:#513523;border:1px solid #ffdd9f}
+.off{background:#1a2a41;color:#a7bacf;border:1px solid #4c6180}
+.photo .remove{color:#a5b4c9;font-size:17px;padding-inline:8px}
+aside{background:linear-gradient(150deg,#27354d,#192439);box-shadow:0 18px 36px #060b181c}
+aside .row button{font-size:13px;min-height:31px;padding:4px 9px;color:var(--gold);border-color:#695d4e;background:#85633e1a}
+#clues{display:grid;gap:10px}
+.clue{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#18243b;border-color:#42516c;min-width:0;text-align:left}
+.check{display:grid;place-items:center;width:21px;height:21px;flex-shrink:0;border:1px solid #697791;border-radius:6px;color:#173043}
+.clue[aria-pressed=true]{border-color:#d5ac71;background:#37333a}
+.clue[aria-pressed=true] .check{border-color:var(--gold);background:var(--gold);font-weight:750}
+.description{display:grid;gap:2px}
+.description b{font:bold 17px/1.3 Georgia,serif;letter-spacing:.02em;color:#f8ebce;overflow-wrap:anywhere}
+.description small{color:#b3c1d6;font-size:12px}
+.live{margin-left:auto;white-space:nowrap;font-size:13px;color:#c6cfdf;padding:4px 8px;border-radius:5px;background:#303d56}
+.live.match{color:var(--jade);background:#1e403f}
+.deduce{border-top:1px solid #4b5870;padding-top:20px;margin-top:22px}
+.deduce h2{font-size:18px}
+#targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.target{display:grid;place-content:center;padding:9px 1px 6px;background:#1b2840}
+.target strong{font:700 19px/1.25 Georgia,serif}
+.target small{font-size:12px;color:#b1c1d8}
+.target.solved{border-color:#46756b;background:#1b383d;color:#abe6ca}
+.target.solved small{color:#ace0d1}
+.target[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);color:#ffdea3}
+#claim{margin:18px 0 13px;gap:10px}
+#claim button{flex:1;min-height:44px;font-size:16px}
+#claim button:first-child{color:var(--gold);background:#483d33;border-color:#897358}
+#claim button:first-child:hover{background:#604632}
+.established{font-size:14px;color:#b2dfd0}
+#stats,footer{font-size:12px;color:#9cacc5}
+footer{display:flex;justify-content:space-between;padding:19px 2px;gap:12px}
+dialog{width:min(500px,calc(100vw - 24px));padding:0;border:1px solid #69788f;background:#1c2a42;color:var(--cream);border-radius:19px;box-shadow:0 32px 80px #050912a1}
+dialog::backdrop{background:#070e21c9}
+dialog .row{border-bottom:1px solid var(--line);padding:17px 23px}
+#close{width:34px;min-height:34px;padding:0;font-size:23px;background:none;border-color:transparent}
+#body{padding:20px 24px;max-height:65vh;overflow-y:auto}
+#body p{color:#d4ddec}
+#body h3,#body p+p,#body .mini{margin-top:10px}
+#actions:not(:empty){justify-content:flex-end;gap:10px;padding:15px 24px;border-top:1px solid var(--line)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.map button{display:flex;justify-content:space-between;gap:4px;font-size:13px}
+.map button[aria-current=true]{border-color:var(--gold)}
+.map span:last-child,.stars{color:var(--gold)}
+.stars{font-size:34px;letter-spacing:.1em;text-align:center}
+details summary{cursor:pointer;color:var(--gold);font-weight:600;margin:12px 0}
+.awards{border-radius:10px;background:#283855;padding:12px;margin-block:14px}
+@media(max-width:1100px){
+ .layout{gap:15px;grid-template-columns:minmax(0,1fr) 312px}
+ aside,.album{padding:18px}
+ .heading{left:17px;right:17px;top:12px}
+ h1{font-size:22px}.scene-tools{padding:12px}.clue{padding:9px 12px}
+}
+@media(max-width:870px){
+ main{width:min(95%,750px)}.layout{display:flex;flex-direction:column}
+ .scene{display:contents}.heading{position:static;width:100%}
+ #street,aside,.scene-tools,.album,#feedback{width:100%}
+ #street{margin-bottom:-15px}aside{order:1}.album{order:2}
+ #feedback{margin-block:0}header{height:70px}
+ #clues{grid-template-columns:1fr 1fr}
+ #targets{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+ .wordmark{font-size:23px}.wordmark svg{width:28px}.wordmark span{display:none}
+}
+@media(max-width:570px){
+ #keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;margin-top:9px}
+ #keypad button{font-size:13px;padding:4px 0;min-height:37px}
+ #keypad button[aria-pressed=true]{background:var(--gold);color:#271d1b}
+ #keypad button b{font-family:Georgia,serif}
+ header{gap:5px;height:61px}.wordmark{gap:4px;font-size:19px;letter-spacing:.06em}.wordmark svg{width:22px}
+ nav{gap:4px}nav button{font-size:12px;min-height:32px;padding:4px 7px}#total{margin-left:3px;font-size:12px}
+ .heading>div:first-child{gap:7px}h1{font-size:18px}#meter,#chapter{font-size:11px}#meter{padding:3px 6px}
+ .layout{gap:10px}#street{margin-bottom:-10px;border-radius:13px 13px 0 0}
+ .scene-tools{gap:6px;padding:9px}.scene-tools span{font-size:11px;max-width:128px}
+ .scene-tools button,#save{font-size:13px;padding:4px 9px;min-height:36px;white-space:nowrap}
+ aside,.album{padding:15px}.clue{gap:7px;padding:8px;flex-wrap:wrap}
+ #clues{gap:7px}.live{padding:2px 4px;font-size:11px}.check{width:16px;height:16px}
+ .description b{font-size:14px}.description small{font-size:11px}
+ .map button{padding:8px;font-size:12px;flex-wrap:wrap}
+ #feedback{padding:10px 12px;font-size:13px;min-height:45px}
+ #targets{grid-template-columns:repeat(4,1fr)}
+ h2{font-size:18px}.deduce{margin-top:14px;padding-top:15px}
+ footer{flex-wrap:wrap}.mini{gap:3px}.mini>span{width:22px}
+}
+
+</style>
+
+
+</head>
+<body>
+<main>
+<header>
+  <div class="wordmark"><svg viewBox="0 0 43 53" width="37" height="46" aria-hidden="true">
+    <g fill="none" stroke="#eeb967" stroke-width="2.4" stroke-linejoin="round"><path d="M16 10V7a6 6 0 0 1 12 0v3M5 18h34l-8-7H13zM9 19l4 23h18l4-23M10 43h24v5H10z"/></g><path d="M15 23h14l-2 15H17Z" fill="#ffdc8b"/><path d="M22 22v18" stroke="#94643a" stroke-width="2"/>
+  </svg>谁亮着<span>巡夜推理</span></div>
+  <nav><button id="help">玩法</button><button id="levels">选关</button><button id="reset">重来</button><b id="total"></b></nav>
+</header>
+<div class="layout">
+  <section class="scene">
+    <div class="heading">
+      <div><span id="chapter"></span><h1 id="name"></h1></div>
+      <div id="meter" aria-live="polite"></div>
+    </div>
+    <div id="street"></div>
+    <div id="keypad" aria-label="切换试灯"></div>
+    <div class="scene-tools"><span>点窗试灯，或按对应字母键</span><button id="dark">全熄</button><button id="save" class="gold">收录这幅街景</button></div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <section class="album">
+      <div class="row"><h2>街景册</h2><span id="saved"></span></div>
+      <p>同一扇窗在两幅合规街景中一亮一暗，就能证明它“不定”。</p>
+      <div id="photos"></div>
+    </section>
+  </section>
+  <aside>
+    <div class="row"><h2>巡夜记录</h2><button id="hint">看提示</button></div>
+    <p>每张记录写着几扇窗亮着。右侧显示你当前摆出的亮灯数。</p>
+    <div id="clues"></div>
+    <section class="deduce">
+      <div class="row"><h2>哪扇窗能确定？</h2><button id="all">全选记录</button></div>
+      <p>选择下方的窗，勾选上方能证明它的记录，再提交判断。</p>
+      <div id="targets"></div>
+      <div id="reason"></div>
+      <div id="claim"></div>
+      <div id="stats"></div>
+    </section>
+  </aside>
+</div>
+<footer><span id="storage">进度只保存在当前浏览器。</span><span>18 个手编夜景　·　无计时</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="body"></div><div id="actions"></div></dialog>
+<script>
+"use strict";
+
+globalThis.LampLevels = [
+  {
+    name: "初更",
+    n: 3,
+    clues: [["AB", 1], ["ABC", 1]],
+    tip: "第二张记录只多看了一扇窗，亮灯总数变了吗？"
+  },
+  {
+    name: "一盏灯",
+    n: 3,
+    clues: [["ABC", 1]],
+    tip: "让同一盏灯轮流出现在不同位置，看看每次能证明哪几扇窗。"
+  },
+  {
+    name: "转角",
+    n: 3,
+    clues: [["AB", 1], ["ABC", 1], ["AC", 1]],
+    tip: "先比较前两张记录，再把得出的信息带进第三张。"
+  },
+  {
+    name: "移步",
+    n: 4,
+    clues: [["ABC", 1], ["BCD", 2]],
+    tip: "两次都看见了 B 和 C，换掉一扇窗后，亮灯数为什么能多一盏？"
+  },
+  {
+    name: "长廊",
+    n: 4,
+    clues: [["AB", 1], ["BC", 1], ["CD", 1]],
+    tip: "从 A 出发顺着相邻的窗走到底，再换个起点状态走一次。"
+  },
+  {
+    name: "回廊",
+    n: 4,
+    clues: [["AB", 1], ["BC", 1], ["ACD", 1]],
+    tip: "分别假设 B 亮和 B 暗，看看 A 和 C 会占去第三张记录里的几个名额。"
+  },
+  {
+    name: "双檐",
+    n: 5,
+    clues: [["AB", 1], ["ABCD", 2], ["BDE", 2]],
+    tip: "先算出 C 和 D 合计亮几盏，再用 B 和 D 的组合试配 E。"
+  },
+  {
+    name: "隔帘",
+    n: 5,
+    clues: [["ABC", 2], ["BCD", 2], ["ACE", 1]],
+    tip: "第一张和第三张记录都看见了 A 和 C，先比较这两张。"
+  },
+  {
+    name: "巷口",
+    n: 5,
+    clues: [["ABC", 1], ["ADE", 1], ["BCD", 1], ["CE", 1]],
+    tip: "假如 A 亮，前两张记录还给 C 和 E 留了多少余地？"
+  },
+  {
+    name: "两岸",
+    n: 6,
+    clues: [["ABC", 1], ["CD", 1], ["ABE", 1], ["CDF", 1]],
+    tip: "把含有 AB 的两张放在一起，再把含有 CD 的两张放在一起。"
+  },
+  {
+    name: "三岔街",
+    n: 6,
+    clues: [["ABC", 1], ["CDE", 1], ["AEF", 1]],
+    tip: "先找出同时出现在两张记录里的窗，试试每次只点亮其中一扇再补全街景。"
+  },
+  {
+    name: "檐下雨",
+    n: 6,
+    clues: [["ABC", 2], ["DE", 1], ["ADF", 1], ["CEF", 2]],
+    tip: "从 D 和 E 的两种分配出发，检查后两张记录对 F 的要求能否同时满足。"
+  },
+  {
+    name: "小广场",
+    n: 7,
+    clues: [["ABC", 1], ["ADE", 1], ["BDF", 1], ["CEG", 1]],
+    tip: "按第一张记录中亮灯的位置分支，每次优先填已经凑够亮灯数的那一组。"
+  },
+  {
+    name: "全景桥",
+    n: 7,
+    clues: [["ABCDEFG", 2], ["ABC", 1], ["CDE", 1], ["EFG", 1]],
+    tip: "把后三张的亮灯数加起来，想想哪些窗会比全景记录多算一次。"
+  },
+  {
+    name: "斜月",
+    n: 7,
+    clues: [["ABC", 2], ["CDE", 2], ["EFG", 1], ["ABF", 2], ["BDG", 1]],
+    tip: "先比较两张含 AB 的记录，再看第二张和第三张中有哪些窗可以成对抵消。"
+  },
+  {
+    name: "四方庭",
+    n: 8,
+    clues: [["ABCD", 1], ["AEF", 1], ["BEG", 1], ["CFH", 1]],
+    tip: "把第一张记录的四种选择逐一试过，留意哪种选择还能补出不同的后半排。"
+  },
+  {
+    name: "隔街相望",
+    n: 8,
+    clues: [["ABCD", 2], ["CDEF", 2], ["EFGH", 2], ["ACEG", 2], ["BFG", 1]],
+    tip: "先用前三张记录比较 AB 和 EF 的亮灯数，再按最后一张中亮灯的位置分支。"
+  },
+  {
+    name: "天将明",
+    n: 8,
+    clues: [["ABC", 1], ["CDE", 1], ["EFG", 1], ["AGH", 1], ["BDF", 1], ["DFH", 1]],
+    tip: "从最后两张比较 B 和 H，再依次比较第一张与第四张、第二张与第三张。"
+  }
+];
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = globalThis.LampLevels;
+}
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  function size(bits) {
+    let total = 0;
+    while (bits) {
+      bits &= bits - 1;
+      total++;
+    }
+    return total;
+  }
+
+  function compile({ n, clues }) {
+    if (!Number.isInteger(n) || n < 3 || n > 8 || !Array.isArray(clues) || clues.length > 6) {
+      throw new RangeError('每题需有 3 至 8 扇窗，至多 6 条记录');
+    }
+    return Array.from(clues, ([letters, count]) => {
+      if (typeof letters !== 'string' || !/^[A-H]+$/.test(letters)) {
+        throw new TypeError('窗口编号须为 A 至 H');
+      }
+      let bits = 0;
+      for (const letter of letters) bits |= 1 << (letter.charCodeAt(0) - 65);
+      if (bits >= 1 << n || size(bits) !== letters.length) {
+        throw new RangeError('记录含越界或重复的窗口');
+      }
+      if (!Number.isInteger(count) || count < 0 || count > letters.length) {
+        throw new RangeError('记录中的亮灯数无效');
+      }
+      return { bits, count };
+    });
+  }
+
+  function checkMask(n, mask) {
+    if (!Number.isInteger(mask) || mask < 0 || mask >= 1 << n) {
+      throw new RangeError('布局超出窗口范围');
+    }
+  }
+
+  function counts(level, mask) {
+    const rules = compile(level);
+    checkMask(level.n, mask);
+    return rules.map(rule => size(rule.bits & mask));
+  }
+
+  // Each candidate carries a bit for every record it contradicts.
+  function conflicts(rules, mask) {
+    let failed = 0;
+    for (let i = 0; i < rules.length; i++) {
+      if (size(rules[i].bits & mask) !== rules[i].count) failed |= 1 << i;
+    }
+    return failed;
+  }
+
+  function coverage(level, scenes) {
+    const rules = compile(level);
+    if (!Array.isArray(scenes)) throw new TypeError('请提供布局数组');
+    let changed = 0;
+    for (const mask of scenes) {
+      checkMask(level.n, mask);
+      if (conflicts(rules, mask)) throw new RangeError('布局不符合全部记录');
+      changed |= mask ^ scenes[0];
+    }
+    return changed;
+  }
+
+  function prove(level, index, value, chosen) {
+    const rules = compile(level);
+    if (!Number.isInteger(index) || index < 0 || index >= level.n || (value !== 0 && value !== 1)) {
+      throw new RangeError('窗口编号或结论无效');
+    }
+    if (!Array.isArray(chosen)) throw new TypeError('请提供记录编号数组');
+    let selected = 0;
+    for (const id of chosen) {
+      if (!Number.isInteger(id) || id < 0 || id >= rules.length) throw new RangeError('记录编号无效');
+      selected |= 1 << id;
+    }
+    let possible = false;
+    for (let mask = 0; mask < 1 << level.n; mask++) {
+      if (conflicts(rules, mask) & selected) continue;
+      possible = true;
+      if (((mask >> index) & 1) !== value) return { ok: false, counter: mask };
+    }
+    if (!possible) throw new Error('所选记录无解');
+    return { ok: true, counter: null };
+  }
+
+  // With the first scene fixed, every other scene contributes the windows
+  // that differ from it. BFS visits each union once, in order of scene count.
+  function minimumScenes(solutions, target) {
+    if (!target) return [];
+    const legal = new Set(solutions);
+    for (const first of solutions) {
+      if (legal.has(first ^ target)) return [first, first ^ target];
+    }
+    let best = null;
+    for (const first of solutions) {
+      const paths = new Map([[0, [first]]]);
+      for (const [seen, path] of paths) {
+        if (best && path.length + 1 >= best.length) break;
+        for (const scene of solutions) {
+          const next = seen | (scene ^ first);
+          if (paths.has(next)) continue;
+          paths.set(next, [...path, scene]);
+          if (next === target) {
+            best = paths.get(next);
+            if (best.length === 3) return best; // Pairs were excluded above.
+            break;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  function analyze(level) {
+    const rules = compile(level);
+    const failures = Array.from({ length: 1 << level.n }, (_, mask) => conflicts(rules, mask));
+    const solutions = [];
+    for (let mask = 0; mask < failures.length; mask++) {
+      if (!failures[mask]) solutions.push(mask);
+    }
+    if (!solutions.length) throw new Error('记录互相矛盾，本题无解');
+    const target = solutions.reduce((bits, mask) => bits | (mask ^ solutions[0]), 0);
+    const answers = Array.from({ length: level.n }, (_, i) =>
+      target & (1 << i) ? -1 : (solutions[0] >> i) & 1);
+    const subsets = Array.from({ length: 1 << rules.length }, (_, i) => i);
+    subsets.sort((a, b) => size(a) - size(b) || a - b);
+    const certs = answers.map((value, i) => {
+      if (value === -1) return [];
+      const selected = subsets.find(group => failures.every((failed, mask) =>
+        (failed & group) || ((mask >> i) & 1) === value));
+      return rules.flatMap((_, id) => selected & (1 << id) ? [id] : []);
+    });
+    return { solutions, answers, certs, witnesses: minimumScenes(solutions, target) };
+  }
+
+  const api = { analyze, prove, coverage, counts };
+  globalThis.LampLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+((root)=>{
+  'use strict';
+  const L=root.LampLogic||require('./logic.js');
+  const letter=i=>String.fromCharCode(65+i);
+  const bits=(n,m)=>Array.from({length:n},(_,i)=>m>>i&1);
+  const labels=['必暗','必亮'];
+  function proof(level,chosen,value,i) {
+    const check=L.prove(level,i,value,chosen);
+    return check.ok?{ok:true,records:[...new Set(chosen)].sort(),value}:{ok:false,counter:check.counter};
+  }
+  function start(level,save={}){
+    const facts=L.analyze(level);
+    const fixed=new Map(),scenes=[];
+    let mistakes=0,hints=0;
+    const number=n=>Number.isInteger(n)&&n>=0&&n<1e6?n:0;
+    try{
+      for(const p of save.proofs||[]){
+        if(!Array.isArray(p.records)||p.records.length>level.clues.length)continue;
+        const verified=proof(level,p.records,p.value,p.index);
+        if(verified.ok)fixed.set(p.index,verified);
+      }
+      for(const mask of new Set(save.scenes||[])){
+        if(facts.solutions.includes(mask))scenes.push(mask);
+      }
+      mistakes=number(save.mistakes);hints=number(save.hints);
+    }catch{fixed.clear();scenes.length=0;}
+    function progress(){
+      const varying=L.coverage(level,scenes);
+      const answers=bits(level.n,varying).map((diff,i)=>diff?-1:fixed.get(i)?.value??null);
+      const count=answers.filter(x=>x!==null).length;
+      const done=count===level.n;
+      const minimal=scenes.length===facts.witnesses.length&&
+        [...fixed].every(([i,p])=>p.records.length===facts.certs[i].length);
+      const clean=!hints&&!mistakes;
+      return {answers,count,done,clean,minimal,mistakes,hints,stars:done?1+Number(clean)+Number(minimal):0};
+    }
+    function prove(i,value,chosen){
+      if(!chosen.length)return {ok:false,message:'先在巡夜记录中选择支持你判断的线索。'};
+      const response=proof(level,chosen,value,i);
+      if(!response.ok){
+        mistakes++;
+        return {...response,message:'证据还不够。下方这个反例满足你勾选的记录，却让 '+letter(i)+' '+(value?'暗':'亮')+'着。'};
+      }
+      if(!fixed.has(i)||fixed.get(i).records.length>response.records.length)fixed.set(i,response);
+      const optimal=response.records.length===facts.certs[i].length;
+      return {ok:true,message:letter(i)+' '+labels[value]+'。'+(optimal?'本次是最短证明。':'本次还可精简。已保留你交过的最短证明。')};
+    }
+    function store(mask){
+      if(scenes.includes(mask))return {ok:false,message:'这幅街景已经存过了。试试其他亮暗组合。'};
+      if(!facts.solutions.includes(mask)){
+        mistakes++;
+        const counts=L.counts(level,mask);
+        const at=level.clues.findIndex(([,n],i)=>counts[i]!==n);
+        return {ok:false,message:'记录 '+(at+1)+' 要求亮 '+level.clues[at][1]+' 扇，当前亮了 '+counts[at]+' 扇。'};
+      }
+      const before=progress().answers;
+      scenes.push(mask);
+      const varied=progress().answers.flatMap((a,i)=>a===-1&&before[i]===null?[letter(i)]:[]);
+      return {ok:true,message:varied.length?varied.join('、')+' 都有两种可能，已证明不定。':
+        scenes.length===1?'第一幅已收录。可以继续试不同摆法，也可以用记录证明确定窗。':'这幅符合记录，但没有证明新的不定窗。'};
+    }
+    function serialize(){
+      return {proofs:[...fixed].map(([index,p])=>({index,value:p.value,records:p.records.slice()})),
+        scenes:scenes.slice(),mistakes,hints};
+    }
+    return {level,facts,progress,prove,store,serialize,scenes,fixed,
+      hint:()=>{hints++;},remove:i=>{if(i>=0&&i<scenes.length)scenes.splice(i,1);}};
+  }
+  const api={start,letter,bits};
+  root.LampGame=api;
+  if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
+
+</script>
+<script>
+/* Original vector streetscape. All geometry, light sources and reflections follow the active windows. */
+(() => {
+  'use strict';
+  const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const round=x=>Math.round(x*10)/10;
+  const box=(x,y,w,h,fill,r=0)=>`<rect x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" rx="${r}" fill="${fill}"/>`;
+  const circle=(x,y,r,fill)=>`<circle cx="${round(x)}" cy="${round(y)}" r="${r}" fill="${fill}"/>`;
+  const path=(d,fill,stroke='none',width=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+  function random(seed){
+    return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  }
+  const defs=`<defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#11213f"/><stop offset=".49" stop-color="#374c78"/><stop offset=".83" stop-color="#a77589"/><stop offset="1" stop-color="#d49173"/>
+    </linearGradient>
+    <linearGradient id="canal" x2=".17" y2="1">
+      <stop stop-color="#23304a"/><stop offset="1" stop-color="#0f1c35"/>
+    </linearGradient>
+    <radialGradient id="moonGlow"><stop stop-color="#ffedba" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf96" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shine"><stop offset=".15" stop-color="#ffbf59" stop-opacity=".63"/><stop offset="1" stop-color="#fb9148" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lit" x2=".21" y2="1"><stop stop-color="#ffdc82"/><stop offset=".32" stop-color="#fff3bf"/><stop offset="1" stop-color="#ffac53"/></linearGradient>
+    <linearGradient id="paneDark" x2=".57" y2="1"><stop stop-color="#17223b"/><stop offset="1" stop-color="#374965"/></linearGradient>
+    <pattern id="brick" width="55" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h55M0 12h55M15 0v12m24 0v12" stroke="#080c23" opacity=".18" stroke-width="2"/></pattern>
+    <pattern id="tiles" width="22" height="11" patternUnits="userSpaceOnUse"><path d="M0 1q5 7 11 0t11 0" stroke="#8992af" fill="none" opacity=".18" stroke-width="1.5"/></pattern>
+  </defs>`;
+
+  function skyline(seed){
+    const rand=random(seed+37);
+    let sky=box(0,0,1200,537,'url(#dusk)');
+    sky+=range(146,()=>{
+      const x=rand()*1200,y=rand()*232;
+      return rand()>.075?circle(x,y,round(.5+rand()*1.2),'#f9eac8a0'):
+        path(`M${round(x)} ${round(y-6)}l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z`,'#ffefbf');
+    });
+    sky+=circle(903,86,126,'url(#moonGlow)')+circle(903,86,40,'#ffe6a5')+
+      circle(887,70,5,'#f5d490')+circle(916,92,9,'#f8d998')+circle(898,107,4,'#f6cf8b');
+    for(const [x,y,w] of [[-60,94,280],[185,118,120],[729,143,215],[975,128,241],[443,68,138]]){
+      sky+=`<g transform="translate(${x} ${y}) scale(${round(w/200)} 1)" fill="#bdb7d629">
+      <path d="M0 6q25-6 35-5 18-17 47-11 28-20 60 5 22-1 35 7l42 3Z"/>
+      <path d="M27 12q53-4 110 0Z"/></g>`;
+    }
+    // Two layers of distant unlit roofs. No puzzle windows are hidden here.
+    for(let row=0;row<2;row++){
+      let x=-30;
+      while(x<1200) {
+        const w=35+Math.floor(rand()*66),y=190+Math.floor(rand()*130)+row*55;
+        const fill=row?'#233653':'#3a466c';
+        sky+=box(x,y,w,520-y,fill)+path(`M${x-4} ${y}l${w/2+4} -${Math.floor(rand()*42+11)}L${x+w+4} ${y+1}Z`,fill);
+        if(rand()>.45)sky+=box(x+8,y-24,10,27,fill);
+        x+=w-2;
+      }
+    }
+    sky+=path('M32 394V190l28-67 28 67v190ZM27 193l33-95 34 95Z','#1b2a4a')+
+      path('M60 70v55m-9-36h18','none','#172442',3)+circle(60,218,19,'#394564')+
+      circle(60,218,15,'#a89781')+path('M60 204v14l8 4','none','#29354b',3);
+    sky+=path('M0 90Q164 210 352 126M1118 180Q1187 208 1210 196','none','#121d36',2);
+    sky+=range(4,i=>path(`M${340+i*40} ${80-i*8}q7-4 13 4q5-8 13-8`,'none','#111b38',2.5));
+    return sky;
+  }
+
+  function tower(i,x,w,top,height,seed){
+    const colors=['#59465a','#41576a','#67474e','#3d505c','#565173','#754c52','#38576a','#594458'];
+    const a=(i+seed)%colors.length;
+    const center=x+w/2,left=x-7,right=x+w+7;
+    const rise=40+(i%3)*12;
+    const peak=top-rise;
+    const roof=(a%3===1)?`M${left} ${top}l18 -${rise}H${right-18}L${right} ${top}Z`:
+      `M${left} ${top}L${center} ${peak}L${right} ${top}Z`;
+    let t=box(x+w*.65,peak-3,18,rise+15,'#25283e')+box(x+w*.65-3,peak-9,24,7,'#34344b');
+    t+=box(x,top,w,height,colors[a])+box(x,top,w,height,'url(#brick)');
+    t+=box(x+w-12,top,12,height,'#17233670')+box(x+5,top,3,height,'#dfb18f40');
+    t+=path(roof,'#22273f')+path(roof,'url(#tiles)')+path(roof,'none','#151c33',4);
+    t+=box(left,top-3,right-left,8,'#1a2038')+box(left+1,top-3,right-left-2,2,'#797089');
+    t+=box(x+1,top+5,w-2,9,'#15182e72');
+    t+=range(6,j=>box(x+10+(w-22)*j/5,top+8,4,7,'#a4979759'));
+    if(a%3!==1)t+=circle(center,top-18,10,'#171e37')+circle(center,top-18,6,'#58627e');
+    else t+=box(center-14,top-31,28,17,'#181e35',3)+range(3,k=>box(center-10,top-28+k*4,20,2,'#50516a'));
+    return t;
+  }
+
+  function pane(i,x,y,on,focus,known,linked){
+    const frame=on?'#643d32':'#0c162a';
+    const sign=known===1?'必亮':known===0?'必暗':known===-1?'不定':'';
+    const letter=String.fromCharCode(65+i);
+    let s=box(-53,-4,106,155,'#15172f55',7);
+    if(on)s+=circle(0,57,145,'url(#shine)');
+    if(linked||focus) s+=`<rect x="-53" y="-8" width="106" height="163" rx="8" fill="none" stroke="${focus?'#ffda81':'#a7d6ed'}" stroke-width="${focus?4:2}" stroke-dasharray="${focus?'none':'5 4'}"/>`;
+    s+=box(-46,0,92,111,frame,4)+box(-40,6,80,96,on?'url(#lit)':'url(#paneDark)',1);
+    const fabric=on?'#b25c36':'#16243d',dark=on?'#754130':'#0e1a2d';
+    if(i%3!==1) {
+      s+=path('M-40 6H-14Q-13 42-32 68L-21 102H-40ZM40 6H15Q16 49 31 67L22 102H40Z',fabric);
+      s+=path('M-31 6q5 27-3 47M30 6Q25 42 34 59','none',dark,3);
+    } else s+=range(4,j=>box(-40,6+j*6,80,4,fabric));
+    if(i%2===0){
+      s+=path('M5 101h19l3-16H2Zm9-16Q-2 80 4 67q9 4 10 18Q12 68 19 59q7 9-2 26 7-17 14-12-2 10-14 12Z',dark);
+    }else{
+      s+=box(-29,94,38,8,dark)+box(-24,86,34,7,dark)+box(-27,78,25,7,dark);
+    }
+    s+=box(-40,36,80,5,frame)+box(-2,6,4,96,frame)+box(-50,107,100,8,'#161f36',1);
+    s+=box(-49,107,98,2,on?'#e1a364':'#696982');
+    s+=box(-44,120,88,29,focus?'#ffd685':'#15223a',7);
+    const text=focus?'#36271e':'#f7e9cf';
+    s+=`<text x="-31" y="141" fill="${text}" font-family="Georgia,serif" font-size="21" font-weight="bold">${letter}</text>
+      <text x="13" y="140" fill="${text}" font-size="16" font-weight="600" text-anchor="middle">${on?'亮':'暗'}</text>`;
+    return `<g class="window" tabindex="0" role="button" data-win="${i}" transform="translate(${x} ${y})"
+     aria-label="${letter} 窗，草稿${on?'亮':'暗'}，${sign||'未证明'}" aria-pressed="${on}">
+      <title>${letter} 窗 · 点击切换草稿灯光</title>${s}<rect class="touch" x="-55" y="-10" width="110" height="169" rx="7" fill="transparent"/></g>`;
+  }
+  function render(n,mask,focus,proofs,linked,seed=0){
+    const rand=random(seed+300);
+    const w=Math.min(203,Math.floor(1058/n));
+    const left=Math.floor((1200-n*w)/2);
+    let s=defs+skyline(seed);
+    s+=box(0,480,1200,70,'#141d31');
+    s+=box(0,540,1200,84,'url(#canal)');
+    const centers=[];
+    for(let i=0;i<n;i++){
+      const x=left+w*i,top=198+Math.floor(rand()*60);
+      s+=tower(i,x,w,top,480-top,seed);
+      centers.push([x+w/2,top+32]);
+    }
+    s+=box(left-10,471,w*n+20,12,'#1b2036')+box(left-10,471,w*n+20,3,'#787284');
+    s+=range(n*3,i=>box(left+i*w/3,490,w/3-4,20,'#293046'));
+    s+=box(0,512,1200,5,'#68677c')+box(0,517,1200,21,'#101a30');
+    s+=range(110,i=>box(rand()*1200,544+rand()*72,8+rand()*52,1+rand()*2,i%3?'#65708e40':'#9d9cb636',1));
+    for(let i=0;i<n;i++){
+      const on=!!(mask&(1<<i)),[x,y]=centers[i];
+      if(on) s+=range(9,k=>box(x-38+rand()*42,541+k*9,6+rand()*55,2+rand()*2,k<5?'#eab06870':'#d6865165',2));
+      s+=pane(i,x,y,on,focus===i,proofs[i],!!(linked&(1<<i)));
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" role="group" aria-label="巡夜街景，共${n}扇窗">${s}</svg>`;
+  }
+  globalThis.LampStreet={render};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const L=LampLogic,G=LampGame,levels=LampLevels,letter=G.letter;
+  const key='lamps-canal-v1';
+  const answer=value=>value===null?'未证':value<0?'不定':value?'必亮':'必暗';
+  const pad=n=>String(n).padStart(2,'0');
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+  let levelIndex=0,game,draft=0,focus=0,chosen=new Set(),shownStars=0;
+  let profile={active:0,saves:{},best:{}};
+  let feedback='',counter=null;
+  function storageOff(){$('storage').textContent='本机存储不可用，进度仅留在本页。';}
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(saved&&Number.isInteger(saved.active)&&levels[saved.active]&&saved.saves&&
+       typeof saved.saves==='object'&&saved.best&&typeof saved.best==='object') profile=saved;
+  } catch {storageOff();}
+  const rating=i=>[1,2,3].includes(profile.best[i])?profile.best[i]:0;
+  function persist(){
+    const p=game.progress();
+    profile.active=levelIndex;
+    profile.saves[levelIndex]={...game.serialize(),draft,focus,chosen:[...chosen]};
+    if(p.done)profile.best[levelIndex]=Math.max(rating(levelIndex),p.stars);
+    try {localStorage.setItem(key,JSON.stringify(profile));} catch {storageOff();}
+  }
+  function start(index,fresh=false){
+    levelIndex=index;
+    const level=levels[levelIndex], data=!fresh&&profile.saves[index]||{};
+    game=G.start(level,data);
+    draft=Number.isInteger(data.draft)&&data.draft>=0&&data.draft<2**level.n?data.draft:0;
+    focus=Number.isInteger(data.focus)&&data.focus>=0&&data.focus<level.n?data.focus:0;
+    chosen=new Set(Array.isArray(data.chosen)?data.chosen.filter(i=>Number.isInteger(i)&&level.clues[i]):[]);
+    counter=null;
+    const p=game.progress();
+    shownStars=p.stars;
+    feedback=p.done?'本关已完成。可优化证据，也可去下一条街。':
+      !index?'先试着只点亮 A 窗，看看能否同时满足两张记录。':
+      '找出每扇窗的结论。能确定的要给出理由，不能确定的要有两种摆法。';
+    if(!index&&!p.done&&game.scenes.length===1)feedback='已有一幅。试试只点亮 '+(game.scenes[0]===1?'B':'A')+'，再收录另一幅。';
+    if(!index&&!p.done&&game.scenes.length===2)feedback='A 和 B 已证不定。勾选两张记录，比较亮灯数再判断 C。';
+    $('chapter').textContent='第 '+pad(index+1)+' 夜　/　18';
+    $('name').textContent=level.name;
+    render();
+  }
+  function modal(title,body,actions=''){
+    $('title').textContent=title;$('body').innerHTML=body;$('actions').innerHTML=actions;
+    if(!$('modal').open)$('modal').showModal();
+    $('body').scrollTop=0;
+  }
+  const close=()=>$('modal').close();
+  function grid(mask){
+    return `<span class="mini" aria-label="${G.bits(game.level.n,mask).map((v,i)=>letter(i)+(v?'亮':'暗')).join('，')}">
+    ${G.bits(game.level.n,mask).map((v,i)=>`<span class="${v?'on':'off'}">${letter(i)}<small>${v?'亮':'暗'}</small></span>`).join('')}</span>`;
+  }
+  function selectDescription(mask){
+    return G.bits(game.level.n,mask).flatMap((v,i)=>v?[letter(i)]:[]).join('、')||'无';
+  }
+  function render(){
+    const level=game.level,counts=L.counts(level,draft),p=game.progress();
+    const focused=document.activeElement?.dataset;
+    const restoreKey=focused?Object.keys(focused).find(k=>['win','target','clue','lamp'].includes(k)):null;
+    const restoreValue=focused?.[restoreKey];
+    persist();
+    $('total').textContent='★ '+levels.reduce((s,_,i)=>s+rating(i),0)+' / 54';
+    $('meter').innerHTML=`<b>${p.count} / ${level.n}</b> 扇已证 <span>${p.done?stars(p.stars):''}</span>`;
+    const linked=[...chosen].reduce((mask,i)=>[...level.clues[i][0]].reduce((n,k)=>n|1<<(k.charCodeAt(0)-65),mask),0);
+    $('street').innerHTML=LampStreet.render(level.n,draft,focus,p.answers,linked,levelIndex);
+    $('keypad').innerHTML=G.bits(level.n,draft).map((v,i)=>`<button data-lamp="${i}" aria-pressed="${!!v}"><b>${letter(i)}</b> ${v?'亮':'暗'}</button>`).join('');
+    $('targets').innerHTML=p.answers.map((v,i)=>`<button class="target ${v===null?'':'solved'}" data-target="${i}" aria-pressed="${focus===i}">
+      <strong>${letter(i)}</strong><small>${answer(v)}</small></button>`).join('');
+    $('clues').innerHTML=level.clues.map(([keys,count],i)=>`<button class="clue" data-clue="${i}" aria-pressed="${chosen.has(i)}">
+      <span class="check">${chosen.has(i)?'✓':''}</span><span class="description">
+      <b>${keys.split('').join(' · ')}</b><small>记录 ${i+1}　亮 ${count} 扇</small></span>
+      <span class="live ${counts[i]===count?'match':''}">${counts[i]===count?'✓ ':''}${counts[i]} / ${count}</span>
+      </button>`).join('');
+    $('all').textContent=chosen.size===level.clues.length?'取消全选':'全选记录';
+    const claim=p.answers[focus];
+    const fixed=game.fixed.get(focus);
+    $('reason').textContent=fixed?'已证 '+letter(focus)+' '+answer(claim)+' · 记录 '+fixed.records.map(i=>i+1).join('、')+
+      (fixed.records.length===game.facts.certs[focus].length?'（最短）':'（可精简）'):'';
+    $('claim').innerHTML=claim===-1?
+      `<div class="established">${letter(focus)} 已证不定。街景册里有它一亮一暗的两种可能。</div>`:
+      `<button data-value="1">${letter(focus)} 必亮</button><button data-value="0">${letter(focus)} 必暗</button>`;
+    $('stats').innerHTML=`<span>已选 ${chosen.size} 张</span><span>误判 ${p.mistakes}</span><span>提示 ${p.hints}</span>`;
+    $('saved').textContent=game.scenes.length+' 幅';
+    $('photos').innerHTML=game.scenes.map((mask,i)=>`<div class="photo"><button data-photo="${i}" title="把这幅摆法放回草稿">${grid(mask)}</button>
+      <button class="remove" aria-label="移除街景 ${i+1}" data-remove="${i}">×</button></div>`).join('')||
+      '<div class="empty">收录后，点击缩略图可以把它放回街景。</div>';
+    $('feedback').innerHTML=`<div>${feedback}</div>${counter!==null?`<button data-example>${grid(counter)}<span>试摆反例</span></button>`:''}
+      ${p.done?'<button class="gold" id="summary">查看结案</button>':''}`;
+    if(restoreKey)document.querySelector(`[data-${restoreKey}="${restoreValue}"]`)?.focus({preventScroll:true});
+  }
+  function report(){
+    const p=game.progress(), facts=game.facts;
+    modal('第 '+pad(levelIndex+1)+' 夜 · 结案',
+      `<div class="stars">${stars(p.stars)}</div><p>在 ${2**game.level.n} 种摆法里，只有 ${facts.solutions.length} 种满足全部记录。你已经证明了所有窗口。</p>
+      <div class="awards"><p>★　完成全部推断</p>
+      <p>${p.clean?'★':'☆'}　不误判，不借提示</p>
+      <p>${p.minimal?'★':'☆'}　每扇确定窗用最短证明，街景合计最少 ${facts.witnesses.length} 幅</p></div>
+      ${!p.minimal?'<p>关闭结案页后可以精简证明，也可在街景册移除多余摆法，重新争取第三星。</p>':''}
+      <details><summary>查看最短证明与街景示例</summary>
+      ${facts.answers.map((v,i)=>v<0?'':`<p>${letter(i)} ${answer(v)}　·　记录 ${facts.certs[i].map(j=>j+1).join('、')}</p>`).join('')}
+      ${facts.witnesses.map(m=>grid(m)).join('')}
+      ${facts.witnesses.length?'<p>两幅之间有亮暗变化的窗，都不能唯一确定。</p>':'<p>所有窗都可以确定，无需收录街景。</p>'}
+      </details>${levels.every((_,i)=>rating(i))?'<h3>十八夜巡查完毕。你守住了每一条街。</h3>':''}`,
+      '<button id="again">再巡一次</button><button id="next" class="gold">'+
+        (levelIndex===levels.length-1?'选关':'下一夜 →')+'</button>');
+    $('again').onclick=()=>{close();start(levelIndex,true);};
+    $('next').onclick=()=>{close();if(levelIndex+1<levels.length)start(levelIndex+1);else picker();};
+  }
+  function act(result){
+    counter=result.counter??null;feedback=result.message;
+    if(result.ok&&game.progress().answers[focus]!==null){
+      const next=game.progress().answers.indexOf(null);
+      if(next>=0)focus=next;
+    }
+    if(levelIndex===0&&game.scenes.length===1&&result.ok&&!game.progress().done){
+      feedback+=' 试试只点亮 '+(game.scenes[0]===1?'B':'A')+'。';
+    }
+    if(levelIndex===0&&game.scenes.length===2&&!game.progress().done) {
+      feedback+=' 选 C 和两张记录。比较亮灯数，C 能亮吗？';
+    }
+    render();
+    const progress=game.progress();
+    if(progress.done&&result.ok&&progress.stars>shownStars)report();
+    shownStars=progress.stars;
+  }
+  function toggle(i){
+    draft^=1<<i;focus=i;counter=null;
+    const counts=L.counts(game.level,draft);
+    const ok=counts.every((v,k)=>v===game.level.clues[k][1]);
+    feedback=ok?'这幅摆法满足全部记录，可以收录。':'试灯草稿：亮着的窗有 '+selectDescription(draft)+'。再对照巡夜记录。';
+    render();
+  }
+  function hint(){
+    const p=game.progress();
+    if(p.done)return report();
+    const i=p.answers[focus]===null?focus:p.answers.indexOf(null);
+    const f=game.facts;
+    const bit=1<<i;
+    const one=f.solutions.find(m=>m&bit),zero=f.solutions.find(m=>!(m&bit));
+    const explain=f.answers[i]===-1?
+      `<p>${letter(i)} 可以亮也可以暗。比较这两幅均符合全部记录的街景。</p>${grid(one)}${grid(zero)}`:
+      `<p>只看记录 ${f.certs[i].map(k=>k+1).join('、')}，已经足以排除 ${letter(i)} ${f.answers[i]?'暗':'亮'}着的所有情况。可先试着假设它${f.answers[i]?'暗':'亮'}着，再检查这些记录。</p>`;
+    game.hint();render();
+    modal('巡夜提示',`<p>${game.level.tip}</p><p>下一步可以试着证明 ${letter(i)}。看提示会影响本次的独立推理星。</p><div id="more"></div>`,'<button id="showMore">给我具体例子</button><button id="return" class="gold">继续试试</button>');
+    $('showMore').onclick=()=>{$('more').innerHTML=explain;$('showMore').remove();};
+    $('return').onclick=close;
+  }
+  function picker(){
+    modal('巡夜地图','<p>按难度排列，可自由选关。每夜显示本机最佳成绩。</p><div class="map">'+
+      levels.map((lv,i)=>`<button data-level="${i}" aria-current="${levelIndex===i}"><span>${pad(i+1)}. ${lv.name}</span><span>${stars(rating(i))}</span></button>`).join('')+'</div>');
+  }
+  function help(){
+    modal('第一次巡夜',`<p>不必猜哪盏灯真的亮着。你的任务是判断，根据记录，哪些窗一定亮、一定暗，哪些窗两种情况都成立。</p>
+      <h3>试灯只是草稿</h3><p>点窗或按字母键切换灯光。右侧的 1 / 2 表示草稿亮了 1 扇，记录要求亮 2 扇。勾选记录只用于证明，不改变街景册的规则。</p>
+      <h3>能确定的窗</h3><p>在判断区选一个字母，勾选足够的记录，再提交“必亮”或“必暗”。如果选中的记录还允许相反结论，你会看到一幅反例，它未必满足没勾选的记录。</p>
+      <h3>不能确定的窗</h3><p>试出两幅都满足全部记录的摆法，分别收录。只要某扇窗在两幅中一亮一暗，系统就会证明它不定。不同窗可以共用同一幅街景。</p>
+      <h3>第一夜示范</h3><p>先收录只亮 A、只亮 B 的两幅摆法，A 和 B 就都不定。比较 AB 与 ABC，总数都为 1，因此多出来的 C 必暗。勾选两条记录，选 C 并提交必暗。</p>
+      <p>完成得一星，无误判且未求助再得一星。使用最短证据和最少幅街景可得第三星。可以反复尝试，不扣进度。</p>`,
+      '<button class="gold" id="return">开始巡夜</button>');
+    $('return').onclick=close;
+  }
+  $('street').onclick=e=>{
+    const w=e.target.closest('[data-win]');if(w)toggle(+w.dataset.win);
+  };
+  $('street').onkeydown=e=>{
+    if(['Enter',' '].includes(e.key)&&e.target.hasAttribute('data-win')){
+      e.preventDefault();if(!e.repeat)toggle(+e.target.dataset.win);
+    }
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||$('modal').open)return;
+    if(/^[a-h]$/i.test(e.key)){
+      const i=e.key.toUpperCase().charCodeAt(0)-65;
+      if(i<game.level.n){e.preventDefault();toggle(i);}
+    }
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const d=b.dataset;
+    if(d.lamp!==undefined){toggle(+d.lamp);}
+    else if(d.clue!==undefined){
+      const i=+d.clue;
+      if(chosen.has(i))chosen.delete(i);else chosen.add(i);
+      counter=null;feedback='已选记录 '+([...chosen].sort().map(k=>k+1).join('、')||'无')+'。选择要证明的窗，再提交判断。';render();
+    }else if(d.target!==undefined){
+      focus=+d.target;counter=null;
+      feedback='正在判断 '+letter(focus)+' 窗。勾选支持你结论的巡夜记录。';render();
+    }else if(d.value!==undefined){
+      act(game.prove(focus,+d.value,[...chosen]));
+    }else if(d.photo!==undefined){
+      draft=game.scenes[+d.photo];feedback='已将第 '+(+d.photo+1)+' 幅放回试灯草稿。';counter=null;render();
+    }else if(d.remove!==undefined){
+      game.remove(+d.remove);counter=null;feedback='已移除。没有足够街景支持的结论也会撤回。';render();
+      shownStars=game.progress().stars;
+    }else if(d.level!==undefined){close();start(+d.level);}
+    else if(b.hasAttribute('data-example')&&counter!==null){
+      draft=counter;counter=null;feedback='反例只需符合勾选的记录。找出能排除它的其他记录。';render();
+    }else if(b.id==='summary')report();
+  });
+  $('save').onclick=()=>act(game.store(draft));
+  $('dark').onclick=()=>{draft=0;counter=null;feedback='草稿已熄灯，街景册不变。';render();};
+  $('hint').onclick=()=>{
+    const p=game.progress();
+    if(p.done||p.hints)return hint();
+    modal('查看提示？','<p>看过提示后，本局仍能获得通关星和精简星，但不能获得独立推理星。历史最佳不变。</p>',
+      '<button id="cancel">再想想</button><button id="agree" class="gold">看提示</button>');
+    $('cancel').onclick=close;
+    $('agree').onclick=hint;
+  };
+  $('levels').onclick=picker;
+  $('help').onclick=help;
+  $('close').onclick=close;
+  $('all').onclick=()=>{
+    chosen=new Set(chosen.size===game.level.clues.length?[]:game.level.clues.map((_,i)=>i));
+    counter=null;feedback=chosen.size?'已选全部记录。最短证明有时只需要其中几张。':'已取消选择。';render();
+  };
+  $('reset').onclick=()=>{
+    modal('重新巡查本关？','<p>将清空这一夜的推理和误判记录，保留最佳成绩与其他关卡。</p>','<button id="cancel">取消</button><button id="again" class="gold">重来</button>');
+    $('cancel').onclick=close;$('again').onclick=()=>{close();start(levelIndex,true);};
+  };
+  start(profile.active);
+})();
+
+</script>
+</body></html>
+<!--
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 phonru
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+-->

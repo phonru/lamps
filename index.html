@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>谁亮着 · 巡夜推理</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="levels.js"></script><script defer src="logic.js"></script><script defer src="game.js"></script>
+<script defer src="street.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="wordmark"><svg viewBox="0 0 43 53" width="37" height="46" aria-hidden="true">
+    <g fill="none" stroke="#eeb967" stroke-width="2.4" stroke-linejoin="round"><path d="M16 10V7a6 6 0 0 1 12 0v3M5 18h34l-8-7H13zM9 19l4 23h18l4-23M10 43h24v5H10z"/></g><path d="M15 23h14l-2 15H17Z" fill="#ffdc8b"/><path d="M22 22v18" stroke="#94643a" stroke-width="2"/>
+  </svg>谁亮着<span>巡夜推理</span></div>
+  <nav><button id="help">玩法</button><button id="levels">选关</button><button id="reset">重来</button><b id="total"></b></nav>
+</header>
+<div class="layout">
+  <section class="scene">
+    <div class="heading">
+      <div><span id="chapter"></span><h1 id="name"></h1></div>
+      <div id="meter" aria-live="polite"></div>
+    </div>
+    <div id="street"></div>
+    <div id="keypad" aria-label="切换试灯"></div>
+    <div class="scene-tools"><span>点窗试灯，或按对应字母键</span><button id="dark">全熄</button><button id="save" class="gold">收录这幅街景</button></div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <section class="album">
+      <div class="row"><h2>街景册</h2><span id="saved"></span></div>
+      <p>同一扇窗在两幅合规街景中一亮一暗，就能证明它“不定”。</p>
+      <div id="photos"></div>
+    </section>
+  </section>
+  <aside>
+    <div class="row"><h2>巡夜记录</h2><button id="hint">看提示</button></div>
+    <p>每张记录写着几扇窗亮着。右侧显示你当前摆出的亮灯数。</p>
+    <div id="clues"></div>
+    <section class="deduce">
+      <div class="row"><h2>哪扇窗能确定？</h2><button id="all">全选记录</button></div>
+      <p>选择下方的窗，勾选上方能证明它的记录，再提交判断。</p>
+      <div id="targets"></div>
+      <div id="reason"></div>
+      <div id="claim"></div>
+      <div id="stats"></div>
+    </section>
+  </aside>
+</div>
+<footer><span id="storage">进度只保存在当前浏览器。</span><span>18 个手编夜景　·　无计时</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="body"></div><div id="actions"></div></dialog>
+</body></html>
